@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>AAP27 Online · Kalender Tahunan 2027</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="bootScreen" class="boot-screen">
+    <div class="boot-card">
+      <div class="brand-mark">A27</div>
+      <p>Memuat AAP27 Online…</p>
+    </div>
+  </div>
+
+  <section id="loginView" class="login-shell" hidden>
+    <div class="login-art" aria-hidden="true">
+      <div class="art-grid"></div>
+      <div class="art-copy">
+        <span class="eyebrow">KUMON · Yearly Schedule</span>
+        <h1>Kalender Tahunan 2027, satu pintu untuk ADM dan Pembimbing.</h1>
+        <p>ADM memperbarui target dan aktual KPI kelas di wilayahnya. Pembimbing melihat kalender dan KPI kelasnya secara read-only.</p>
+      </div>
+    </div>
+
+    <div class="login-panel">
+      <div class="login-card">
+        <div class="login-brand">
+          <div class="brand-mark">A27</div>
+          <div>
+            <strong>AAP27 Online</strong>
+            <span>Kalender Tahunan 2027</span>
+          </div>
+        </div>
+
+        <div class="role-switch" role="tablist" aria-label="Pilih jenis akun">
+          <button type="button" class="role-option is-active" data-login-role="penyelia" aria-selected="true">ADM / Penyelia</button>
+          <button type="button" class="role-option" data-login-role="pembimbing" aria-selected="false">Pembimbing</button>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <label for="loginIdentifier" id="identifierLabel">Email ADM</label>
+          <input id="loginIdentifier" name="identifier" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="nama@contoh.com" required>
+          <p id="identifierHint" class="field-hint">Gunakan email akun ADM yang diberikan.</p>
+
+          <label for="loginPassword">Password</label>
+          <div class="password-field">
+            <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Masukkan password" required>
+            <button type="button" id="togglePassword" class="ghost-button" aria-label="Tampilkan password">Lihat</button>
+          </div>
+
+          <p id="loginError" class="form-error" role="alert" hidden></p>
+          <button type="submit" id="loginSubmit" class="primary-button">Masuk</button>
+        </form>
+
+        <p class="login-footnote">Akses mengikuti wilayah dan kelas masing-masing akun. Pembimbing tidak dapat mengubah data.</p>
+      </div>
+    </div>
+  </section>
+
+  <div id="appView" class="app-shell" hidden>
+    <header class="topbar">
+      <div class="topbar-brand">
+        <div class="brand-mark small">A27</div>
+        <div class="topbar-title">
+          <strong>AAP27 Online</strong>
+          <span>Kalender Tahunan 2027</span>
+        </div>
+      </div>
+
+      <div class="class-picker" id="classPickerWrap">
+        <label for="classSelect">Kelas</label>
+        <select id="classSelect"></select>
+      </div>
+
+      <div class="user-area">
+        <div class="user-meta">
+          <strong id="userName">—</strong>
+          <span id="userRoleLine">—</span>
+        </div>
+        <span id="roleBadge" class="role-badge">—</span>
+        <button type="button" id="logoutButton" class="logout-button">Keluar</button>
+      </div>
+    </header>
+
+    <nav id="appTabs" class="app-tabs" aria-label="Navigasi utama">
+      <button type="button" class="app-tab" data-tab="editor" id="editorTabButton">KPI Kelas</button>
+      <button type="button" class="app-tab" data-tab="calendar" id="calendarTabButton">Kalender</button>
+      <span id="readOnlyTag" class="readonly-tag" hidden>Mode baca-saja · Pembimbing</span>
+    </nav>
+
+    <main class="workspace">
+      <section id="editorPanel" class="editor-panel" hidden aria-labelledby="editorHeading">
+        <div class="editor-summary card">
+          <div>
+            <span class="eyebrow dark">Ruang kerja ADM</span>
+            <h2 id="editorHeading">KPI <span id="editorClassLabel">—</span></h2>
+            <p id="editorClassMeta" class="muted">—</p>
+          </div>
+          <div class="editor-note">
+            <strong>Hanya target &amp; aktual</strong>
+            <span>Data KPI tidak dapat ditambah atau dihapus dari akun ADM.</span>
+          </div>
+        </div>
+
+        <div class="card month-card">
+          <div class="month-card-head">
+            <div>
+              <h3>Periode KPI</h3>
+              <p class="muted">Pilih bulan, isi target dan aktual, lalu simpan.</p>
+            </div>
+            <div class="month-nav-inline">
+              <button type="button" id="prevMonth" class="icon-button" aria-label="Bulan sebelumnya">←</button>
+              <strong id="activeMonthLabel">Januari</strong>
+              <button type="button" id="nextMonth" class="icon-button" aria-label="Bulan berikutnya">→</button>
+            </div>
+          </div>
+          <div id="monthPills" class="month-pills" role="tablist" aria-label="Pilih bulan"></div>
+        </div>
+
+        <div class="card kpi-editor-card">
+          <div class="kpi-editor-head">
+            <div>
+              <h3>Target &amp; Aktual · <span id="kpiMonthLabel">Januari</span> 2027</h3>
+              <p id="kpiSaveState" class="muted">Belum ada perubahan.</p>
+            </div>
+            <div class="editor-actions">
+              <button type="button" id="resetKpiButton" class="secondary-button" disabled>Batalkan perubahan</button>
+              <button type="button" id="saveKpiButton" class="primary-button compact" disabled>Simpan KPI</button>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="kpi-table">
+              <thead>
+                <tr>
+                  <th scope="col">Indikator</th>
+                  <th scope="col">Target</th>
+                  <th scope="col">Aktual</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody id="kpiTableBody"></tbody>
+            </table>
+          </div>
+
+          <p class="editor-footnote">Nilai kosong diperbolehkan. Gunakan titik atau koma untuk desimal (contoh: 12,5).</p>
+        </div>
+      </section>
+
+      <section id="calendarPanel" class="calendar-panel" hidden aria-label="Kalender Tahunan 2027">
+        <div id="calendarLoading" class="calendar-loading" hidden>
+          <div class="spinner"></div>
+          <span>Menyiapkan kalender…</span>
+        </div>
+        <iframe id="viewerFrame" title="Kalender Tahunan 2027" loading="eager"></iframe>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <noscript>JavaScript diperlukan untuk membuka AAP27 Online.</noscript>
+  <script src="config.js"></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
