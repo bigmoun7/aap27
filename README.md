@@ -2,6 +2,8 @@
 
 Frontend statis (HTML/CSS/JS) untuk Kalender Tahunan 2027 dengan autentikasi dan database Supabase. Tidak ada Google Apps Script yang dipakai.
 
+**Live:** https://bigmoun7.github.io/aap27/
+
 ## Akses
 
 - **ADM / Penyelia** login dengan email + password. Bisa melihat kalender, memilih kelas di wilayahnya, dan memperbarui **target** serta **actual** KPI per bulan.
